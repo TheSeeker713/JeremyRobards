@@ -1,4 +1,5 @@
 const turn = Math.PI * 2;
+export const rippleLifetime = 1.35;
 
 export type Point = { x: number; y: number };
 
@@ -60,7 +61,7 @@ export class PondSimulation {
   }
 
   ripple(point: Point, strength = 0.42) {
-    if (this.ripples.length >= 9) this.ripples.shift();
+    if (this.ripples.length >= 24) this.ripples.shift();
     this.ripples.push({ ...point, age: 0, strength });
   }
 
@@ -102,7 +103,7 @@ export class PondSimulation {
     }
     for (let i = this.ripples.length - 1; i >= 0; i--) {
       this.ripples[i].age += dt;
-      if (this.ripples[i].age > 1.35) this.ripples.splice(i, 1);
+      if (this.ripples[i].age > rippleLifetime) this.ripples.splice(i, 1);
     }
 
     for (const [index, fish] of this.koi.entries()) {

@@ -1,4 +1,5 @@
-import type { Koi, PondSimulation, Ripple } from "./pond-simulation";
+import { createPondRefraction } from "./pond-refraction";
+import type { Koi, PondSimulation } from "./pond-simulation";
 
 type View = { width: number; height: number; scale: number; ratio: number };
 type Assets = { bed: HTMLImageElement; koi: HTMLImageElement[] };
@@ -43,51 +44,15 @@ function paintKoi(context: CanvasRenderingContext2D, sprite: HTMLImageElement, f
   context.restore();
 }
 
-function paintRipple(context: CanvasRenderingContext2D, scene: HTMLCanvasElement, ripple: Ripple, view: View) {
-  const x = view.width / 2 + ripple.x * view.scale;
-  const y = view.height / 2 + ripple.y * view.scale;
-  const age = ripple.age;
-  const opacity = (1 - age / 1.35) ** 1.8 * ripple.strength;
-  const outer = view.scale * (0.013 + age * 0.36);
-  const width = Math.max(1.1, view.scale * (0.008 + age * 0.006));
-
-  for (let crest = 0; crest < 2; crest++) {
-    const radius = outer - crest * width * 3.7;
-    if (radius < width * 1.5) continue;
-    const power = opacity * (crest === 0 ? 1 : 0.55);
-    const refraction = 1 + Math.min(0.2, (width / radius) * 0.7) * power;
-
-    context.save();
-    context.beginPath();
-    context.arc(x, y, radius + width, 0, Math.PI * 2);
-    context.arc(x, y, Math.max(0, radius - width), 0, Math.PI * 2);
-    context.clip("evenodd");
-    context.translate(x, y);
-    context.scale(refraction, refraction);
-    context.translate(-x, -y);
-    context.drawImage(scene, 0, 0, view.width, view.height);
-    context.restore();
-
-    const shine = context.createLinearGradient(x - radius, y - radius, x + radius, y + radius);
-    shine.addColorStop(0, `rgba(231,255,235,${power * 0.68})`);
-    shine.addColorStop(0.52, `rgba(178,216,187,${power * 0.11})`);
-    shine.addColorStop(1, `rgba(8,28,22,${power * 0.52})`);
-    context.strokeStyle = shine;
-    context.lineWidth = width * 0.55;
-    context.beginPath();
-    context.arc(x, y, radius, 0, Math.PI * 2);
-    context.stroke();
-  }
-}
-
 export function createPondPainter(canvas: HTMLCanvasElement, assets: Assets, pond: PondSimulation) {
   const display = canvas.getContext("2d", { alpha: false });
   const scene = document.createElement("canvas");
-  const sceneContext = scene.getContext("2d", { alpha: false });
+  const sceneContext = scene.getContext("2d", { alpha: false, willReadFrequently: true });
   const bed = document.createElement("canvas");
   const bedContext = bed.getContext("2d", { alpha: false });
   if (!display || !sceneContext || !bedContext) return null;
 
+  const refract = createPondRefraction();
   let view: View = { width: 0, height: 0, scale: 0, ratio: 1 };
   return {
     resize(width: number, height: number) {
@@ -109,7 +74,7 @@ export function createPondPainter(canvas: HTMLCanvasElement, assets: Assets, pon
       sceneContext.fillStyle = "rgba(21, 58, 42, 0.075)";
       sceneContext.fillRect(0, 0, view.width, view.height);
       display.drawImage(scene, 0, 0, view.width, view.height);
-      for (const ripple of pond.ripples) paintRipple(display, scene, ripple, view);
+      refract(display, sceneContext, pond.ripples, view);
     },
   };
 }
