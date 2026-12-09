@@ -47,6 +47,7 @@ test("retains mobile layout, theme, and reduced-motion behavior", async ({ page 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Jeremy Robards." })).toBeVisible();
+  await expect(page.locator("[data-pond-ready]")).toHaveCount(0);
   await expect(page.locator("[data-renderer]")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Background motion" })).toHaveAttribute("aria-pressed", "false");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);

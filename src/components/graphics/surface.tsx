@@ -1,109 +1,140 @@
 "use client";
 
-import { Canvas, useThree } from "@react-three/fiber";
-import { useEffect, useRef, useState } from "react";
-import { MeshBasicNodeMaterial, PCFShadowMap, WebGPURenderer } from "three/webgpu";
-import { color, float, mix, sin, smoothstep, uniform, uv, vec2 } from "three/tsl";
+import { Component, type ReactNode, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { createPondPainter } from "./pond-painter";
+import { PondSimulation } from "./pond-simulation";
 import styles from "./hero.module.css";
 
-function createSurface() {
-  const shift = uniform(vec2(0, 0));
-  const position = uv().sub(vec2(0.5, 0.5)).sub(shift.mul(0.035));
-  const curve = position.x.mul(5.6).add(position.y.mul(3.2)).add(sin(position.y.mul(6.0)).mul(0.9));
-  const lines = sin(curve.mul(4.1)).mul(0.5).add(0.5);
-  const radius = position.length();
-  const sheen = float(1).sub(smoothstep(0.23, 0.51, radius.add(lines.mul(0.065))));
-  const material = new MeshBasicNodeMaterial({ transparent: true, depthWrite: false });
-  material.colorNode = mix(color("#5b6e79"), color("#dfeef6"), lines.mul(0.42).add(float(0.3)));
-  material.opacityNode = sheen.mul(lines.mul(0.25).add(0.18));
-  return { material, shift };
+const PondLight = dynamic(() => import("./pond-light"), { ssr: false });
+
+class LightBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
 }
 
-function Relief({ active }: { active: boolean }) {
-  const invalidate = useThree((state) => state.invalidate);
-  const gl = useThree((state) => state.gl);
-  const { width, height } = useThree((state) => state.viewport);
-  const [{ material, shift }] = useState(createSurface);
-  useEffect(() => () => material.dispose(), [material]);
-  useEffect(() => {
-    if (!active) return;
-    const canvas = gl.domElement;
-    const move = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
-      const bounds = canvas.getBoundingClientRect();
-      if (!bounds.width || !bounds.height) return;
-      shift.value.set((event.clientX - bounds.left) / bounds.width - 0.5, 0.5 - (event.clientY - bounds.top) / bounds.height);
-      invalidate();
-    };
-    const reset = () => {
-      shift.value.set(0, 0);
-      invalidate();
-    };
-    canvas.addEventListener("pointermove", move, { passive: true });
-    canvas.addEventListener("pointerleave", reset);
-    invalidate();
-    return () => {
-      canvas.removeEventListener("pointermove", move);
-      canvas.removeEventListener("pointerleave", reset);
-    };
-  }, [active, gl, invalidate, shift]);
-
-  return <mesh material={material} scale={[width, height, 1]}><planeGeometry args={[1, 1]} /></mesh>;
+function loadImage(name: string) {
+  const image = new Image();
+  image.src = "/media/pond/" + name + ".webp";
+  return image.decode().then(() => image);
 }
 
-export default function Surface({ active }: { active: boolean }) {
-  const [backend, setBackend] = useState("initializing");
-  const [failed, setFailed] = useState(false);
-  const cleanup = useRef<(() => void) | null>(null);
-  const mounted = useRef(true);
+export default function Surface({ active, enabled }: { active: boolean; enabled: boolean }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const [ready, setReady] = useState<HTMLCanvasElement | null>(null);
+  const activity = useRef({ active: false, resume: () => {} });
 
   useEffect(() => {
-    mounted.current = true;
+    activity.current.active = active;
+    if (active) activity.current.resume();
+  }, [active]);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return;
+    const controls = activity.current;
+    const pond = new PondSimulation();
+    let cleanUp: (() => void) | undefined;
+    let cancelled = false;
+
+    void Promise.all(["bed", "kohaku", "ogon", "showa"].map(loadImage)).then(([bed, ...koi]) => {
+      if (cancelled) return;
+      const painter = createPondPainter(canvas, { bed, koi }, pond);
+      if (!painter) return;
+
+      let frame = 0;
+      let previousFrame = 0;
+      let previousRipple: { time: number; x: number; y: number } | undefined;
+
+      function localPoint(event: MouseEvent) {
+        const bounds = canvas!.getBoundingClientRect();
+        const unit = Math.min(bounds.width, bounds.height) || 1;
+        return { x: (event.clientX - bounds.left - bounds.width / 2) / unit, y: (event.clientY - bounds.top - bounds.height / 2) / unit };
+      }
+
+      function followPointer(event: PointerEvent) {
+        if (!controls.active || (event.pointerType === "touch" && !event.buttons)) return;
+        const { x, y } = localPoint(event);
+        const time = performance.now();
+        if (!previousRipple || (time - previousRipple.time > 58 && Math.hypot(previousRipple.x - x, previousRipple.y - y) > 0.027)) {
+          pond.ripple({ x, y });
+          previousRipple = { time, x, y };
+        }
+      }
+
+      const resetPointer = () => { previousRipple = undefined; };
+      const click = (event: MouseEvent) => {
+        if (controls.active) pond.splash(event.detail === 0 ? { x: 0, y: 0 } : localPoint(event));
+      };
+      const key = (event: KeyboardEvent) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        if (controls.active && !event.repeat) pond.splash({ x: 0, y: 0 });
+      };
+
+      const paintFrame = (now: number) => {
+        frame = 0;
+        if (!controls.active) {
+          previousFrame = 0;
+          return;
+        }
+        const elapsed = previousFrame ? now - previousFrame : 34;
+        if (elapsed >= 30) {
+          pond.advance(elapsed / 1000);
+          painter.paint();
+          previousFrame = now;
+        }
+        frame = requestAnimationFrame(paintFrame);
+      };
+
+      const observer = new ResizeObserver(([entry]) => {
+        painter.resize(entry.contentRect.width, entry.contentRect.height);
+        painter.paint();
+        setReady(canvas);
+      });
+
+      observer.observe(canvas);
+      canvas.addEventListener("pointermove", followPointer, { passive: true });
+      canvas.addEventListener("pointerleave", resetPointer);
+      canvas.addEventListener("click", click);
+      canvas.addEventListener("keydown", key);
+      controls.resume = () => {
+        if (!frame) frame = requestAnimationFrame(paintFrame);
+      };
+      if (controls.active) controls.resume();
+
+      cleanUp = () => {
+        controls.resume = () => {};
+        cancelAnimationFrame(frame);
+        observer.disconnect();
+        canvas.removeEventListener("pointermove", followPointer);
+        canvas.removeEventListener("pointerleave", resetPointer);
+        canvas.removeEventListener("click", click);
+        canvas.removeEventListener("keydown", key);
+      };
+    }).catch(() => {
+      // The static pond remains visible if the canvas or an image fails to load.
+    });
+
     return () => {
-      mounted.current = false;
-      cleanup.current?.();
+      cancelled = true;
+      cleanUp?.();
     };
   }, []);
 
-  if (failed) return null;
   return (
-    <div className={styles.canvas} data-renderer={backend}>
-      <Canvas orthographic camera={{ position: [0, 0, 4], zoom: 150 }}
-        shadows={{ enabled: false, type: PCFShadowMap }}
-        frameloop={active ? "demand" : "never"} dpr={[1, 1.5]}
-        gl={async (options) => {
-          const renderer = new WebGPURenderer({ canvas: options.canvas as HTMLCanvasElement, alpha: true, antialias: false });
-          try {
-            await renderer.init();
-            if (!mounted.current) {
-              renderer.dispose();
-              return renderer;
-            }
-            renderer.setClearColor(0x000000, 0);
-            const rendererBackend = renderer.backend as typeof renderer.backend & {
-              isWebGPUBackend?: boolean;
-              device?: GPUDevice;
-            };
-            setBackend(rendererBackend.isWebGPUBackend ? "webgpu" : "webgl2");
-            let live = true;
-            const lose = () => {
-              if (live && mounted.current) setFailed(true);
-            };
-            const canvas = renderer.domElement;
-            canvas.addEventListener("webglcontextlost", lose);
-            void rendererBackend.device?.lost.then(lose);
-            cleanup.current = () => {
-              live = false;
-              canvas.removeEventListener("webglcontextlost", lose);
-            };
-            return renderer;
-          } catch (error) {
-            renderer.dispose();
-            throw error;
-          }
-        }}>
-        <Relief active={active} />
-      </Canvas>
-    </div>
+    <>
+      <canvas className={styles.canvas} ref={ref} role="button" tabIndex={ready && enabled ? 0 : -1}
+        data-pond-ready={ready ? "true" : undefined}
+        data-pond-enabled={enabled ? "true" : undefined}
+        aria-hidden={ready && enabled ? undefined : true}
+        aria-label="Interactive koi pond. Click, tap, or press Enter or Space to make a splash." />
+      {ready && "gpu" in navigator && <LightBoundary><PondLight active={active} pond={ready} /></LightBoundary>}
+    </>
   );
 }

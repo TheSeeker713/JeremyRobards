@@ -41,9 +41,8 @@ export function HeroGraphics() {
   const [activated, setActivated] = useState(false);
   useEffect(() => {
     if (!active) return;
-    const schedule = window.requestIdleCallback;
-    if (typeof schedule === "function") {
-      const id = schedule(() => setActivated(true), { timeout: 1500 });
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(() => setActivated(true), { timeout: 1500 });
       return () => window.cancelIdleCallback(id);
     }
     const id = window.setTimeout(() => setActivated(true), 250);
@@ -52,9 +51,9 @@ export function HeroGraphics() {
 
   return (
     <div className={styles.art}>
-      <div className={styles.visual} aria-hidden="true" ref={frame}>
-        <div className={styles.image} />
-        {activated && allowed && <GraphicsBoundary><Surface active={active} /></GraphicsBoundary>}
+      <div className={styles.visual} ref={frame}>
+        <div className={styles.image} role="img" aria-label="Koi in a shallow pond viewed from above" />
+        {activated && <GraphicsBoundary><Surface active={active} enabled={allowed} /></GraphicsBoundary>}
       </div>
       <MotionToggle />
     </div>
