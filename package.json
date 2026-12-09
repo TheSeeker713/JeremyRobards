@@ -1,0 +1,44 @@
+{
+  "name": "jeremy-robards-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=26.8.2 <27"
+  },
+  "packageManager": "npm@12.2.3",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:analyze": "next build --analyze",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "playwright test",
+    "preview": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:check": "wrangler deploy --dry-run",
+    "resume:pdf": "node scripts/render-resume.mjs",
+    "media:build": "node scripts/prepare-media.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
+    "prettier": "3.10.2",
+    "sharp": "0.35.6",
+    "typescript": "6.0.3",
+    "wrangler": "4.172.1"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "name": "Jeremy Robards",
+  "tagline": "Creative Technologist | Web Development, AI & Video Production",
+  "email": "jeremy@myceliainteractive.com",
+  "links": {
+    "Portfolio": "https://www.jeremyrobards.com/",
+    "LinkedIn": "https://www.linkedin.com/in/jeremyrobards/",
+    "GitHub": "https://github.com/TheSeeker713"
+  },
+  "sections": [
+    {
+      "title": "Profile",
+      "items": [
+        {
+          "title": "",
+          "detail": "",
+          "points": [
+            "Creative technologist and co-founder of Mycelia Interactive. Builds interactive websites and evaluates AI systems, with four years of client-facing video editing and production experience. Pursuing a B.S. in Innovation and Entrepreneurship at Columbia College."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Experience",
+      "items": [
+        {
+          "title": "Co-Founder & Chief Technology Officer · Mycelia Interactive LLC",
+          "detail": "July 2025–Present · Remote",
+          "points": [
+            "Build and maintain the studio website. Work on front-end architecture, responsive layouts, interactive motion, and accessibility preferences.",
+            "Design and evaluate AI workflows, agent pipelines, and local-model systems. Review outputs and software behavior for accuracy, usability, and reliability, and document findings for revisions.",
+            "Translate product requirements into technical plans. Shipped the studio website and developed an internal desktop time-tracking tool."
+          ]
+        },
+        {
+          "title": "Freelance Video Editor · Coast 2 Coast Adventure Co.",
+          "detail": "September 2021–September 2025 · Remote",
+          "points": [
+            "Edited client videos in Adobe Premiere Pro and After Effects. Delivered finished edits with motion graphics, animation, and color correction.",
+            "Reviewed footage for visual quality, continuity, and technical issues. Supported graphic design and production consulting."
+          ]
+        },
+        {
+          "title": "Drone Videographer · Self-employed",
+          "detail": "September 2021–September 2025",
+          "points": [
+            "Captured aerial footage and reviewed composition, continuity, and technical image quality while monitoring flight conditions and operational safety."
+          ]
+        },
+        {
+          "title": "Freezer, Cooler & Deli Associate · Sam’s Club",
+          "detail": "July 2024–September 2025 · New Mexico",
+          "points": [
+            "Maintained inventory accuracy, followed product-handling and safety procedures, and assisted customers across changing departmental priorities."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Education & Training",
+      "items": [
+        {
+          "title": "Columbia College · B.S. in Innovation and Entrepreneurship",
+          "detail": "September 2026–Present · Online",
+          "points": [
+            "Coursework includes entrepreneurship, business analytics, communication, and marketing."
+          ]
+        },
+        {
+          "title": "Maestro College · AI Computer Engineering Coursework",
+          "detail": "January–September 2026 · GPA: 4.0",
+          "points": [
+            "Studied computer engineering, computer science, artificial intelligence, programming, and software development."
+          ]
+        },
+        {
+          "title": "Zero To Mastery Academy · Full-Stack Web Development & Prompt Engineering",
+          "detail": "October 2024–October 2025",
+          "points": [
+            "Completed online coursework and earned a Prompt Engineering Bootcamp Certificate in 2025. Built additional hands-on coding experience through freeCodeCamp."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Selected Projects",
+      "items": [
+        {
+          "title": "Mycelia Interactive · Studio website",
+          "detail": "",
+          "points": [
+            "Built a responsive site with interactive cards, a pointer-reactive WebGL atmosphere, theme controls, and motion preferences."
+          ],
+          "link": {
+            "label": "Live site",
+            "href": "https://www.myceliainteractive.com/"
+          }
+        },
+        {
+          "title": "Liminal Sin · Gemini Live Agent Challenge",
+          "detail": "",
+          "points": [
+            "Originated the concept, wrote the opening and pitch, and collaborated on the full-motion video experience. The team prototype used React, Node.js, WebSockets, Gemini Live, and Google Cloud Run."
+          ],
+          "link": {
+            "label": "Devpost case study",
+            "href": "https://devpost.com/software/liminal-sin"
+          }
+        },
+        {
+          "title": "The S33k3r Transmission · Interactive filmmaking",
+          "detail": "",
+          "points": [
+            "Created a transmedia site combining web development, cinematic editing, sound design, and a character-driven story world."
+          ],
+          "link": {
+            "label": "Live experience",
+            "href": "https://www.thes33k3r.com/"
+          }
+        },
+        {
+          "title": "GenAI Galaxy Animate · Browser-based animation tools",
+          "detail": "",
+          "points": [
+            "A React and TypeScript raster animation workspace with a timeline, layers, and onion skinning."
+          ],
+          "link": {
+            "label": "Source code",
+            "href": "https://github.com/TheSeeker713/Animate.GenaiGalaxy"
+          }
+        },
+        {
+          "title": "SWASHPAWS · Game design, art & audio",
+          "detail": "",
+          "points": [
+            "Designed a browser-based pirate adventure and created its art and audio for the Handshake showcase. The implementation used Codex assistance."
+          ],
+          "link": {
+            "label": "Handshake showcase",
+            "href": "https://app.joinhandshake.com/ai-showcase/projects/3701617"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Skills",
+      "items": [
+        {
+          "title": "Web & software",
+          "detail": "",
+          "points": [
+            "Hand-written HTML, CSS, and JavaScript; React; TypeScript; Next.js; Tailwind CSS; Node.js; WebGL; Git; WebSockets."
+          ]
+        },
+        {
+          "title": "AI & quality review",
+          "detail": "",
+          "points": [
+            "Prompt engineering, AI output evaluation, agent workflows, Ollama, LiteLLM, software auditing, and technical documentation."
+          ]
+        },
+        {
+          "title": "Video & audio",
+          "detail": "",
+          "points": [
+            "Premiere Pro, After Effects, DaVinci Resolve Studio, Blender, motion graphics, color correction, drone videography, sound design, and digital music production."
+          ]
+        }
+      ]
+    }
+  ]
+}

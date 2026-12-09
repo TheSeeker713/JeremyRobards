@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.wrangler/
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.dev.vars*
+.DS_Store
+AGENTS.md
+MEMORIES.md
+NEW-CHAT-PROMPT.md
