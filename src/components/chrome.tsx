@@ -17,7 +17,7 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="shell header-row">
-        <Link href="/" className="wordmark" aria-label="Jeremy Robards home"><span aria-hidden="true">JR</span><strong>Jeremy Robards</strong></Link>
+        <Link href="/" className="wordmark" aria-label="JR Jeremy Robards home"><span aria-hidden="true">JR</span>{" "}<strong>Jeremy Robards</strong></Link>
         <nav aria-label="Main navigation">
           {routes.map(([href, label]) => (
             <Link key={href} href={href} aria-current={pathname === href ? "page" : pathname.startsWith(href) ? "location" : undefined}>{label}</Link>
