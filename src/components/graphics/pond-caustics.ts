@@ -56,11 +56,11 @@ export function createPondCaustics() {
           }
         }
         const edge = second - nearest;
-        const glow = Math.max(0, 1 - edge * 4);
-        const crest = Math.max(0, 1 - edge * 8);
+        const glow = Math.max(0, 1 - edge * 2.8);
+        const crest = Math.max(0, 1 - edge * 5.5);
         const pixel = y * width + x;
         const shimmer = 0.72 + 0.28 * Math.sin(u * 1.81 + v * 0.83 - time * 1.05);
-        data[pixel * 4 + 3] = (glow * glow * 23 + crest * 42) * shimmer * sunlight[pixel];
+        data[pixel * 4 + 3] = (glow * glow * 54 + crest * 112) * shimmer * sunlight[pixel];
       }
     }
     context!.putImageData(frame, 0, 0);
@@ -86,12 +86,12 @@ export function createPondCaustics() {
           const pixel = y * layer.width + x;
           const offset = pixel * 4;
           const luma = (bedPixels[offset] + bedPixels[offset + 1] * 2 + bedPixels[offset + 2]) / 4;
-          const litStone = Math.max(0.08, Math.min(1, (luma - 23) / 95));
+          const litStone = Math.max(0.1, Math.min(1, (luma - 18) / 82));
           const sunFalloff = 1.1 - 0.27 * x / layer.width - 0.17 * y / layer.height;
           sunlight[pixel] = litStone * sunFalloff;
           frame.data[offset] = 252;
           frame.data[offset + 1] = 237;
-          frame.data[offset + 2] = 173;
+          frame.data[offset + 2] = 191;
         }
       }
     },
@@ -99,7 +99,7 @@ export function createPondCaustics() {
     paint(scene: CanvasRenderingContext2D, width: number, height: number, time: number) {
       if (!frame) return;
       if (time !== lastTime) {
-        update(time, frame);
+        update(time * 1.25, frame);
         lastTime = time;
       }
       scene.save();

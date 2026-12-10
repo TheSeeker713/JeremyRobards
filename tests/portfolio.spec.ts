@@ -49,7 +49,7 @@ test("retains mobile layout, theme, and reduced-motion behavior", async ({ page 
   await expect(page.getByRole("heading", { name: "Jeremy Robards." })).toBeVisible();
   await expect(page.locator("[data-pond-ready]")).toHaveCount(0);
   await expect(page.locator("[data-renderer]")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Background motion" })).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByRole("button", { name: "Background motion" })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.getByRole("button", { name: "Dark theme" }).click();
   await page.getByRole("link", { name: "View résumé" }).click();

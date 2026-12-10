@@ -51,9 +51,9 @@ img { display: block; width: 100%; height: auto; }
 .header-row nav a:hover, .header-row nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
 .header-actions { justify-content: end; gap: 1rem; }
 .header-contact { gap: .35rem; }
-.theme-toggle, .motion-toggle { background: var(--paper); color: var(--ink); border: 1px solid var(--line); cursor: pointer; }
+.theme-toggle { background: var(--paper); color: var(--ink); border: 1px solid var(--line); cursor: pointer; }
 .theme-toggle { width: 44px; height: 44px; font-size: 1.2rem; border-radius: 50%; }
-.theme-toggle:hover, .motion-toggle:hover { background: var(--wash); }
+.theme-toggle:hover { background: var(--wash); }
 .eyebrow { color: var(--soft); font-size: .74rem; letter-spacing: .13em; font-weight: 700; text-transform: uppercase; }
 
 .hero { border-bottom: 1px solid var(--line); }

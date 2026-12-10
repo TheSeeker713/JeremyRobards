@@ -9,8 +9,6 @@
 .light { opacity: .85; mix-blend-mode: screen; }
 .light, .light * { pointer-events: none !important; }
 .visual::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 3rem #111e1866; border: .45rem solid #c3d2ba24; }
-.art :global(.motion-toggle) { position: absolute; right: .65rem; bottom: .72rem; min-height: 44px; padding: .45rem .7rem; font-size: .78rem; }
-.art :global(.motion-toggle)[aria-pressed="true"] { background: var(--button); color: var(--button-ink); }
 
 @media (max-width: 650px) {
   .visual { aspect-ratio: 1.62; }

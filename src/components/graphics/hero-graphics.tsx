@@ -3,7 +3,7 @@
 import { Component, type ReactNode, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import styles from "./hero.module.css";
-import { MotionToggle, useMotionAllowed } from "../preferences";
+import { useMotionAllowed } from "../preferences";
 
 const Surface = dynamic(() => import("./surface"), { ssr: false });
 
@@ -55,7 +55,6 @@ export function HeroGraphics() {
         <div className={styles.image} role="img" aria-label="Koi in a shallow pond viewed from above" />
         {activated && <GraphicsBoundary><Surface active={active} enabled={allowed} /></GraphicsBoundary>}
       </div>
-      <MotionToggle />
     </div>
   );
 }
