@@ -15,7 +15,7 @@
           "title": "",
           "detail": "",
           "points": [
-            "Creative technologist and co-founder of Mycelia Interactive. Builds interactive websites and evaluates AI systems, with four years of client-facing video editing and production experience. Pursuing a B.S. in Innovation and Entrepreneurship at Columbia College."
+            "Creative technologist and co-founder of Mycelia Interactive. Builds interactive websites, with four years of client-facing video editing and production experience. Pursuing a B.S. in Innovation and Entrepreneurship at Columbia College."
           ]
         }
       ]
@@ -28,7 +28,7 @@
           "detail": "July 2025–Present · Remote",
           "points": [
             "Build and maintain the studio website. Work on front-end architecture, responsive layouts, interactive motion, and accessibility preferences.",
-            "Design and evaluate AI workflows, agent pipelines, and local-model systems. Review outputs and software behavior for accuracy, usability, and reliability, and document findings for revisions.",
+            "Build AI prototypes with agent workflows and local models.",
             "Translate product requirements into technical plans. Shipped the studio website and developed an internal desktop time-tracking tool."
           ]
         },
@@ -37,14 +37,14 @@
           "detail": "September 2021–September 2025 · Remote",
           "points": [
             "Edited client videos in Adobe Premiere Pro and After Effects. Delivered finished edits with motion graphics, animation, and color correction.",
-            "Reviewed footage for visual quality, continuity, and technical issues. Supported graphic design and production consulting."
+            "Supported graphic design and production consulting."
           ]
         },
         {
           "title": "Drone Videographer · Self-employed",
           "detail": "September 2021–September 2025",
           "points": [
-            "Captured aerial footage and reviewed composition, continuity, and technical image quality while monitoring flight conditions and operational safety."
+            "Captured aerial footage while monitoring flight conditions and operational safety."
           ]
         },
         {
@@ -153,10 +153,10 @@
           ]
         },
         {
-          "title": "AI & quality review",
+          "title": "Applied AI",
           "detail": "",
           "points": [
-            "Prompt engineering, AI output evaluation, agent workflows, Ollama, LiteLLM, software auditing, and technical documentation."
+            "Prompt engineering, agent workflows, Ollama, LiteLLM, and technical documentation."
           ]
         },
         {

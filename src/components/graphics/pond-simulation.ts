@@ -55,6 +55,10 @@ export class PondSimulation {
     }));
   }
 
+  get elapsedTime() {
+    return this.time;
+  }
+
   setViewport(width: number, height: number) {
     const unit = Math.min(width, height);
     if (unit > 0) this.view = { x: width / unit, y: height / unit };

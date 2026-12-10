@@ -1,3 +1,4 @@
+import { createPondCaustics } from "./pond-caustics";
 import { createPondRefraction } from "./pond-refraction";
 import type { Koi, PondSimulation } from "./pond-simulation";
 
@@ -53,6 +54,7 @@ export function createPondPainter(canvas: HTMLCanvasElement, assets: Assets, pon
   if (!display || !sceneContext || !bedContext) return null;
 
   const refract = createPondRefraction();
+  const caustics = createPondCaustics();
   let view: View = { width: 0, height: 0, scale: 0, ratio: 1 };
   return {
     resize(width: number, height: number) {
@@ -63,13 +65,17 @@ export function createPondPainter(canvas: HTMLCanvasElement, assets: Assets, pon
         layer.height = Math.max(1, Math.round(height * ratio));
       }
       for (const context of [display, sceneContext, bedContext]) context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      if (view.scale) cover(bedContext, assets.bed, width, height);
+      if (view.scale) {
+        cover(bedContext, assets.bed, width, height);
+        caustics?.resize(bed);
+      }
       pond.setViewport(width, height);
     },
 
     paint() {
       if (!view.scale) return;
       sceneContext.drawImage(bed, 0, 0, view.width, view.height);
+      caustics?.paint(sceneContext, view.width, view.height, pond.elapsedTime);
       for (const fish of pond.koi) paintKoi(sceneContext, assets.koi[fish.skin], fish, view);
       sceneContext.fillStyle = "rgba(21, 58, 42, 0.075)";
       sceneContext.fillRect(0, 0, view.width, view.height);
