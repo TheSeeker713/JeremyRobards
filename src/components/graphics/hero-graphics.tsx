@@ -3,7 +3,6 @@
 import { Component, type ReactNode, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import styles from "./hero.module.css";
-import { useMotionAllowed } from "../preferences";
 
 const Surface = dynamic(() => import("./surface"), { ssr: false });
 
@@ -18,7 +17,6 @@ class GraphicsBoundary extends Component<{ children: ReactNode }, { failed: bool
 }
 
 export function HeroGraphics() {
-  const allowed = useMotionAllowed();
   const frame = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
@@ -37,7 +35,7 @@ export function HeroGraphics() {
     };
   }, []);
 
-  const active = allowed && visible && pageVisible;
+  const active = visible && pageVisible;
   const [activated, setActivated] = useState(false);
   useEffect(() => {
     if (!active) return;
@@ -52,8 +50,7 @@ export function HeroGraphics() {
   return (
     <div className={styles.art}>
       <div className={styles.visual} ref={frame}>
-        <div className={styles.image} role="img" aria-label="Koi in a shallow pond viewed from above" />
-        {activated && <GraphicsBoundary><Surface active={active} enabled={allowed} /></GraphicsBoundary>}
+        {activated && <GraphicsBoundary><Surface active={active} /></GraphicsBoundary>}
       </div>
     </div>
   );

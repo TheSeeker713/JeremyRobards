@@ -4,7 +4,6 @@ import { useSyncExternalStore } from "react";
 
 const themeKey = "jeremyrobards-theme";
 const updateEvent = "portfolio-preferences";
-const reduceQuery = "(prefers-reduced-motion: reduce)";
 
 function readTheme() {
   try {
@@ -37,16 +36,6 @@ function subscribeTheme(callback: () => void) {
     window.removeEventListener("storage", syncTheme);
     window.removeEventListener(updateEvent, callback);
   };
-}
-
-function subscribeMotion(callback: () => void) {
-  const query = window.matchMedia(reduceQuery);
-  query.addEventListener("change", callback);
-  return () => query.removeEventListener("change", callback);
-}
-
-export function useMotionAllowed() {
-  return useSyncExternalStore(subscribeMotion, () => !window.matchMedia(reduceQuery).matches, () => false);
 }
 
 export function ThemeToggle() {

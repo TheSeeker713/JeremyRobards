@@ -24,7 +24,7 @@ function loadImage(name: string) {
   return image.decode().then(() => image);
 }
 
-export default function Surface({ active, enabled }: { active: boolean; enabled: boolean }) {
+export default function Surface({ active }: { active: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState<HTMLCanvasElement | null>(null);
   const activity = useRef({ active: false, resume: () => {} });
@@ -45,7 +45,7 @@ export default function Surface({ active, enabled }: { active: boolean; enabled:
     void Promise.all(["bed", "kohaku", "ogon", "showa"].map(loadImage)).then(([bed, ...koi]) => {
       if (cancelled) return;
       const painter = createPondPainter(canvas, { bed, koi }, pond);
-      if (!painter) return;
+      if (!painter) throw new Error("Canvas 2D is unavailable.");
 
       let frame = 0;
       let previousFrame = 0;
@@ -117,8 +117,8 @@ export default function Surface({ active, enabled }: { active: boolean; enabled:
         canvas.removeEventListener("click", click);
         canvas.removeEventListener("keydown", key);
       };
-    }).catch(() => {
-      // The static pond remains visible if the canvas or an image fails to load.
+    }).catch((error) => {
+      if (!cancelled) console.error("Could not initialize the koi pond.", error);
     });
 
     return () => {
@@ -129,12 +129,11 @@ export default function Surface({ active, enabled }: { active: boolean; enabled:
 
   return (
     <>
-      <canvas className={styles.canvas} ref={ref} role="button" tabIndex={ready && enabled ? 0 : -1}
+      <canvas className={styles.canvas} ref={ref} role="button" tabIndex={ready ? 0 : -1}
         data-pond-ready={ready ? "true" : undefined}
-        data-pond-enabled={enabled ? "true" : undefined}
-        aria-hidden={ready && enabled ? undefined : true}
+        aria-hidden={ready ? undefined : true}
         aria-label="Interactive koi pond. Click, tap, or press Enter or Space to make a splash." />
-      {ready && "gpu" in navigator && <LightBoundary><PondLight active={active} pond={ready} /></LightBoundary>}
+      {ready && navigator.gpu && <LightBoundary><PondLight active={active} pond={ready} /></LightBoundary>}
     </>
   );
 }

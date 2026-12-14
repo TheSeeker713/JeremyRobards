@@ -23,7 +23,7 @@ export function VideoCard({ video }: { video: Video }) {
       </div>
       <div className="video-copy">
         <h2>{video.title}</h2>
-        <p>Directed, filmed, and edited by Jeremy Robards</p>
+        <p>{video.credit}</p>
         <a className="text-link" href={watch}>Watch on YouTube <span aria-hidden="true">↗</span></a>
       </div>
     </article>

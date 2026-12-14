@@ -175,10 +175,6 @@ img { display: block; width: 100%; height: auto; }
   .page-intro h1 { font-size: clamp(2.8rem, 12vw, 4.8rem); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}
-
 @media print {
   :root, :root[data-theme="dark"] { color-scheme: light; --page: white; --ink: black; --soft: #252525; --line: #aaa; }
   .site-header, .site-footer, .skip-link, .resume-actions { display: none; }

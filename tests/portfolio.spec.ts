@@ -42,12 +42,19 @@ test("supports URL filters, browser history, and all 11 project pages", async ({
   await expect(page.getByText("My role", { exact: true })).toBeVisible();
 });
 
-test("retains mobile layout, theme, and reduced-motion behavior", async ({ page }) => {
+test("keeps the pond interactive with reduced motion and without WebGPU", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 760 });
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => Reflect.deleteProperty(Navigator.prototype, "gpu"));
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Jeremy Robards." })).toBeVisible();
-  await expect(page.locator("[data-pond-ready]")).toHaveCount(0);
+  const pond = page.getByRole("button", { name: /Interactive koi pond/ });
+  await expect(pond).toHaveAttribute("data-pond-ready", "true");
+  await pond.press("Enter");
+  const initialFrame = await pond.evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL());
+  await expect.poll(async () =>
+    pond.evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL() !== initialFrame)
+  ).toBe(true);
   await expect(page.locator("[data-renderer]")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Background motion" })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
