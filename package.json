@@ -14,7 +14,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "playwright test",
     "preview": "wrangler dev",
-    "deploy": "wrangler deploy",
+    "deploy": "wrangler pages deploy out --project-name jeremyrobards-site",
     "deploy:check": "wrangler deploy --dry-run",
     "resume:pdf": "node scripts/render-resume.mjs",
     "media:build": "node scripts/prepare-media.mjs"

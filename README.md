@@ -1,6 +1,6 @@
 # Jeremy Robards Portfolio
 
-A Next.js App Router site for case studies, the project archive, film work, and a résumé. It exports a static site for Cloudflare Workers Static Assets.
+A Next.js App Router site for case studies, the project archive, film work, and a résumé. It exports a static site for Cloudflare Pages.
 
 ## Local
 
@@ -28,4 +28,6 @@ Project records live in src/content/projects.ts. The résumé and PDF generator 
 
 ## Cloudflare
 
-Workers Builds uses the repository root, main branch, npm run build, and npm run deploy. Test the generated out directory locally or on an authorized Worker preview before changing hostnames. Legacy collection aliases are in public/_redirects. Custom domains remain configured separately from the source tree.
+Production runs on the `jeremyrobards-site` Pages project. From the `main` branch, run `npm run build` and `npm run deploy` to publish `out` to the existing custom domains. To publish a Pages preview, run the deploy command from a feature branch.
+
+`npm run preview` serves the export locally with Wrangler, and `npm run deploy:check` validates the export without uploading it. Legacy collection aliases are in `public/_redirects`.
