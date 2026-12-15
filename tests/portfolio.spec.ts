@@ -53,7 +53,7 @@ test("keeps the pond interactive with reduced motion and without WebGPU", async 
   await pond.press("Enter");
   const initialFrame = await pond.evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL());
   await expect.poll(async () =>
-    pond.evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL() !== initialFrame)
+    pond.evaluate((canvas, previousFrame) => (canvas as HTMLCanvasElement).toDataURL() !== previousFrame, initialFrame)
   ).toBe(true);
   await expect(page.locator("[data-renderer]")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Background motion" })).toHaveCount(0);
