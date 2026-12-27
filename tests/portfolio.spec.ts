@@ -66,12 +66,26 @@ test("keeps the pond interactive with reduced motion and without WebGPU", async 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
-test("reel delays YouTube and preserves the first clip's start time", async ({ page }) => {
+test("reel renders 13 previews, delays YouTube, supports portrait + Contra, and respects reduced motion", async ({ page, request }) => {
   await page.route("https://www.youtube-nocookie.com/**", (route) => route.fulfill({ body: "" }));
   await page.goto("/reel/");
+  await expect(page.locator(".video-card")).toHaveCount(13);
+  await expect(page.locator(".video-card-portrait")).toHaveCount(1);
   await expect(page.locator("iframe")).toHaveCount(0);
+  await expect(page.locator(".video-frame video")).toHaveCount(13);
+  await expect(page.getByRole("link", { name: /Watch Maestro University on Contra/i })).toHaveAttribute(
+    "href",
+    "https://contra.com/p/Z7sPMqg2-i-am-excited-to-submit"
+  );
+  const webmRes = await request.get("/media/reel-waterfall-water.webm");
+  expect(webmRes.status()).toBe(200);
   await page.getByRole("button", { name: "Play streets" }).click();
   await expect(page.locator("iframe")).toHaveAttribute("src", /HG8b4Mh3lXQ.*start=9/);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/reel/");
+  await expect(page.locator(".video-frame video")).toHaveCount(0);
+  await expect(page.locator(".video-frame img")).toHaveCount(13);
 });
 
 test("retains legacy collections and writing links", async ({ page, request }) => {
@@ -103,7 +117,7 @@ test("keeps primary information available with JavaScript disabled", async ({ br
 
 test("homepage, work, and résumé pass the automated WCAG AA scan", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const path of ["/", "/work/", "/resume/"]) {
+  for (const path of ["/", "/work/", "/resume/", "/reel/"]) {
     await page.goto(path);
     const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     expect(result.violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) })), path).toEqual([]);

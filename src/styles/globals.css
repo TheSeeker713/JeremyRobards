@@ -133,16 +133,21 @@ img { display: block; width: 100%; height: auto; }
 .resume-detail { font-size: .9rem; margin-bottom: .2rem; }
 .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
 .video-card { background: var(--paper); border: 1px solid var(--line); }
-.video-frame { aspect-ratio: 16 / 9; background: #26343c; position: relative; }
-.video-frame button, .video-frame iframe { width: 100%; height: 100%; border: 0; position: absolute; inset: 0; }
-.video-frame button { cursor: pointer; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #233743, #26343c); overflow: hidden; isolation: isolate; }
-.video-frame button img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.video-frame button::before { content: ""; position: absolute; inset: 0; background: #122b3d37; z-index: -1; }
-.video-frame button span { display: grid; place-items: center; border: 1px solid #fff; width: 3.1rem; height: 3.1rem; border-radius: 50%; background: #142029d9; padding-left: .15rem; }
-.video-frame button:hover span { background: #31545f; }
+.video-frame { aspect-ratio: 16 / 9; background: #26343c; position: relative; overflow: hidden; }
+.video-card-portrait .video-frame { aspect-ratio: 9 / 16; }
+.video-frame button, .video-frame a, .video-frame iframe { width: 100%; height: 100%; border: 0; position: absolute; inset: 0; }
+.video-frame button, .video-frame a { cursor: pointer; display: grid; place-items: center; color: #fff; text-decoration: none; background: linear-gradient(135deg, #233743, #26343c); overflow: hidden; isolation: isolate; }
+.video-frame button img, .video-frame button video, .video-frame a img, .video-frame a video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.video-frame button::before, .video-frame a::before { content: ""; position: absolute; inset: 0; background: #122b3d37; z-index: -1; }
+.video-frame button span, .video-frame a span { display: grid; place-items: center; border: 1px solid #fff; width: 3.1rem; height: 3.1rem; border-radius: 50%; background: #142029d9; padding-left: .15rem; }
+.video-frame a span { padding-left: 0; font-size: 1.15rem; }
+.video-frame button:hover span, .video-frame a:hover span { background: #31545f; }
 .video-copy { padding: .95rem 1.15rem; }
 .video-copy h2 { font-size: 1.4rem; margin-bottom: .5rem; }
 .video-copy p { color: var(--soft); }
+.reel-shorts { margin-top: 2.5rem; }
+.reel-section-heading { font-size: clamp(1.4rem, 2.5vw, 1.85rem); margin-bottom: 1rem; }
+.video-grid-portrait { display: grid; grid-template-columns: minmax(0, 21rem); gap: 1.1rem; }
 .site-footer { border-top: 1px solid var(--line); background: var(--paper); }
 .footer-row { min-height: 5.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .footer-name { font-weight: 700; text-decoration: none; }
